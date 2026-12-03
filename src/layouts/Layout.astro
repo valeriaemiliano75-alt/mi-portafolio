@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descripcion?: string; }
+const { titulo, descripcion = 'Portafolio digital de evidencias de tutoría · Ingeniería Informática' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>{titulo}</title>
+  </head>
+  <body class="bg-marca-50 font-sans text-slate-800 antialiased">
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Paleta morada del portafolio. Cambia estos valores para personalizar. */
+@theme {
+  --color-marca-50: #faf5ff;
+  --color-marca-100: #f3e8ff;
+  --color-marca-200: #e9d5ff;
+  --color-marca-500: #a855f7;
+  --color-marca-600: #9333ea;
+  --color-marca-700: #7e22ce;
+  --color-marca-800: #6b21a8;
+  --color-marca-900: #3b0764;
+  --color-marca-950: #1e0538;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+/* Texto de ejemplo que debes reemplazar con tus datos reales */
+.editar { background: #fde68a; color: inherit; padding: 0 .2rem; border-radius: .2rem; }
+
+@media print { .editar { background: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

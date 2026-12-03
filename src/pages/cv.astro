@@ -1,0 +1,49 @@
+---
+// CV imprimible. Abre /cv, presiona Ctrl+P (Cmd+P en Mac) → «Guardar como PDF».
+// Guarda el PDF como public/cv.pdf si quieres que también se descargue directo.
+import Layout from '../layouts/Layout.astro';
+import E from '../components/E.astro';
+const h2 = 'mt-5 mb-1 border-b border-marca-200 pb-1 text-xs font-bold uppercase tracking-widest text-marca-700';
+---
+<Layout titulo="CV · [Tu nombre] · Ingeniería Informática">
+  <main class="mx-auto my-8 max-w-3xl bg-white p-10 text-[11pt] leading-snug shadow-lg print:my-0 print:p-0 print:shadow-none">
+    <h1 class="text-3xl font-extrabold text-marca-950"><E>[Tu nombre completo]</E></h1>
+    <p class="font-bold text-marca-700">Estudiante de Ingeniería Informática · 5.º semestre</p>
+    <p class="mt-1 border-b-2 border-marca-900 pb-3 text-sm text-slate-500">
+      <E>correo.profesional@ejemplo.com</E> · <E>github.com/tuusuario</E> · <E>linkedin.com/in/tuusuario</E> · <E>Ciudad, Estado</E>
+    </p>
+
+    <h2 class={h2}>Perfil</h2>
+    <p><E>Estudiante de quinto semestre de Ingeniería Informática con interés en el desarrollo de aplicaciones web y la seguridad informática. He construido proyectos académicos con bases de datos relacionales e interfaces web. Busco prácticas profesionales donde pueda aportar, aprender buenas prácticas de la industria y crecer en un equipo de desarrollo.</E></p>
+
+    <h2 class={h2}>Formación</h2>
+    <p><b>Ingeniería Informática</b> — <E>[Institución]</E> · <E>Agosto 2024 – presente</E></p>
+
+    <h2 class={h2}>Proyectos académicos</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      <li><b><E>Sistema web de reservación de laboratorios</E></b> (<E>PHP, MySQL</E>) — <E>Diseñé la base de datos y programé el módulo de reservas en un equipo de 4 personas.</E></li>
+      <li><b><E>App de control de inventario</E></b> (<E>Java, SQLite</E>) — <E>Desarrollé el CRUD de productos y sus pruebas.</E></li>
+      <li><b>Portafolio digital</b> (Astro, Tailwind CSS) — Diseño, desarrollo y publicación de mi sitio personal.</li>
+    </ul>
+
+    <div class="grid grid-cols-2 gap-x-8">
+      <div>
+        <h2 class={h2}>Habilidades técnicas</h2>
+        <ul class="list-disc pl-5"><li><E>HTML, CSS y JavaScript</E></li><li><E>Python y Java</E></li><li><E>SQL (MySQL)</E></li><li><E>Git y GitHub</E></li></ul>
+        <h2 class={h2}>Herramientas</h2>
+        <ul class="list-disc pl-5"><li><E>VS Code, GitHub, Figma, Trello</E></li></ul>
+      </div>
+      <div>
+        <h2 class={h2}>Habilidades blandas</h2>
+        <ul class="list-disc pl-5"><li>Trabajo en equipo</li><li>Comunicación</li><li>Resolución de problemas</li><li>Autoaprendizaje</li></ul>
+        <h2 class={h2}>Idiomas</h2>
+        <ul class="list-disc pl-5"><li>Español: nativo</li><li>Inglés: <E>intermedio (B1)</E></li></ul>
+      </div>
+    </div>
+
+    <h2 class={h2}>Cursos</h2>
+    <ul class="list-disc pl-5"><li><E>[Nombre del curso] — [Plataforma], [año]</E></li></ul>
+  </main>
+
+  <button onclick="window.print()" class="fixed right-5 bottom-5 rounded-xl bg-marca-800 px-5 py-3 font-bold text-white shadow-lg hover:bg-marca-900 print:hidden">🖨️ Guardar como PDF</button>
+</Layout>
