@@ -23,6 +23,12 @@ const kpis = [
 ];
 
 const semanas = [1, 2, 3, 4, 5, 6, 7, 8];
+// Celdas del Gantt calculadas aquí (Astro no acepta < o <= dentro del HTML)
+const filasGantt = tareas.map((t) => ({
+  ...t,
+  celdas: semanas.map((s) => (s >= t.inicio && s <= t.fin ? (t.hito ? 'hito' : 'bloque') : 'vacia')),
+}));
+const brechas = habilidades.map((h) => ({ ...h, icono: h.actual < h.requerido ? '⚠️' : '✓' }));
 const colorNivel = { Alto: 'bg-red-100 text-red-800', Medio: 'bg-amber-100 text-amber-800', Bajo: 'bg-emerald-100 text-emerald-800' };
 const colorEstado = { 'Finalizado': 'bg-emerald-100 text-emerald-800', 'En desarrollo': 'bg-amber-100 text-amber-800', 'En prueba': 'bg-sky-100 text-sky-800', 'Idea': 'bg-marca-100 text-marca-800' };
 
@@ -289,17 +295,17 @@ const nota = 'mt-3 text-sm text-slate-500';
         <div class="grid min-w-[720px] grid-cols-[200px_repeat(8,minmax(0,1fr))] overflow-hidden rounded-xl border border-marca-100 bg-white text-sm" role="table" aria-label="Diagrama de Gantt">
           <div class="bg-marca-100 p-2 font-bold text-marca-900">Tarea / responsable</div>
           {semanas.map((s) => <div class="bg-marca-100 p-2 text-center font-bold text-marca-900">S{s}</div>)}
-          {tareas.map((t) => (
-            <>
+          {filasGantt.map((t) => (
+            <Fragment>
               <div class="border-t border-marca-50 p-2 font-semibold">{t.nombre}<small class="block font-normal text-slate-500">{t.resp}</small></div>
-              {semanas.map((s) => {
-                const activa = s >= t.inicio && s <= t.fin;
-                if (!activa) return <div class="border-t border-marca-50"></div>;
-                return t.hito
+              {t.celdas.map((c) => (
+                c === 'hito'
                   ? <div class="flex items-center justify-center border-t border-marca-50 text-xl text-fuchsia-600" title="Hito">◆</div>
-                  : <div class="border-t border-marca-50 p-1"><div class="h-full min-h-8 rounded-md bg-gradient-to-r from-marca-600 to-fuchsia-600"></div></div>;
-              })}
-            </>
+                  : c === 'bloque'
+                    ? <div class="border-t border-marca-50 p-1"><div class="h-full min-h-8 rounded-md bg-gradient-to-r from-marca-600 to-fuchsia-600"></div></div>
+                    : <div class="border-t border-marca-50"></div>
+              ))}
+            </Fragment>
           ))}
         </div>
       </div>
@@ -401,14 +407,14 @@ const nota = 'mt-3 text-sm text-slate-500';
         <E>Autoevalúate y edita los números en src/data/datos.js</E>
       </div>
       <div class="space-y-3">
-        {habilidades.map((h) => (
+        {brechas.map((h) => (
           <div class="grid grid-cols-[120px_1fr_56px] items-center gap-3 text-sm md:grid-cols-[200px_1fr_70px]">
             <span>{h.nombre}</span>
             <div class="relative h-4 rounded-full bg-marca-100" role="img" aria-label={`${h.nombre}: nivel ${h.actual} de 5, se requiere ${h.requerido}`}>
               <div class="h-full rounded-full bg-gradient-to-r from-marca-500 to-marca-700" style={`width:${(h.actual / 5) * 100}%`}></div>
               <div class="absolute -top-1 -bottom-1 w-1 rounded bg-fuchsia-600" style={`left:calc(${(h.requerido / 5) * 100}% - 2px)`}></div>
             </div>
-            <span class="font-semibold">{h.actual}/{h.requerido} {h.actual < h.requerido ? '⚠️' : '✓'}</span>
+            <span class="font-semibold">{h.actual}/{h.requerido} {h.icono}</span>
           </div>
         ))}
       </div>

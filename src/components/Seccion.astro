@@ -20,6 +20,8 @@ const e = ejes[eje];
 
 const textoReflexion = Astro.slots.has('reflexion') ? await Astro.slots.render('reflexion') : '';
 const palabras = textoReflexion.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+const hayReflexion = palabras > 0;
+const enRango = palabras >= 100 && palabras <= 150;
 ---
 <section id={id} class:list={['border-t border-marca-100 py-16', fondo ? 'bg-white' : 'bg-marca-50/60']}>
   <div class="mx-auto max-w-6xl px-5">
@@ -44,12 +46,12 @@ const palabras = textoReflexion.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).fil
 
     <slot />
 
-    {palabras > 0 && (
+    {hayReflexion && (
       <div class="mt-8 rounded-xl border-l-4 border-marca-600 bg-marca-100/70 px-5 py-4">
         <h3 class="mb-2 font-bold text-marca-800">Reflexión: {pregunta}</h3>
         <div class="leading-relaxed" set:html={textoReflexion} />
-        <p class:list={['mt-2 text-xs', palabras >= 100 && palabras <= 150 ? 'text-slate-500' : 'font-bold text-red-600']}>
-          {palabras} palabras {palabras >= 100 && palabras <= 150 ? '✓ (100–150)' : '⚠️ debe tener entre 100 y 150'}
+        <p class:list={['mt-2 text-xs', enRango ? 'text-slate-500' : 'font-bold text-red-600']}>
+          {palabras} palabras {enRango ? '✓ (100–150)' : '⚠️ debe tener entre 100 y 150'}
         </p>
       </div>
     )}
