@@ -11,6 +11,21 @@
   --color-marca-800: #6b21a8;
   --color-marca-900: #3b0764;
   --color-marca-950: #1e0538;
+
+  /* Morados pastel (página de inicio, PDF y PITCH) */
+  --color-lila-50: #fbf8ff;
+  --color-lila-100: #f4edff;
+  --color-lila-200: #e9dcff;
+  --color-lila-300: #d8c3fb;
+  --color-lila-400: #c0a3f2;
+  --color-lila-500: #a383e3;
+  --color-lila-600: #8a68cf;
+  --color-lila-700: #6f51ad;
+  --color-lila-800: #52407f;
+  --color-lila-900: #3a2d5a;
+
+  /* Letra minimalista */
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -20,3 +35,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 @media print { .editar { background: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Botones interactivos: efecto de onda al hacer clic */
+.onda { position: relative; overflow: hidden; }
+.onda .onda-circulo {
+  position: absolute; border-radius: 9999px; background: rgb(255 255 255 / .55);
+  transform: scale(0); animation: onda .6s ease-out; pointer-events: none;
+}
+@keyframes onda { to { transform: scale(4); opacity: 0; } }
+
+/* Aparición suave al hacer scroll */
+.aparecer { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.aparecer.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .aparecer { opacity: 1; transform: none; transition: none; } }

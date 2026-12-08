@@ -10,9 +10,33 @@ const { titulo, descripcion = 'Portafolio digital de evidencias de tutoría · I
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>{titulo}</title>
   </head>
   <body class="bg-marca-50 font-sans text-slate-800 antialiased">
     <slot />
+    <script>
+      // Efecto de onda en todos los botones con la clase "onda"
+      document.querySelectorAll<HTMLElement>('.onda').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const r = el.getBoundingClientRect();
+          const d = Math.max(r.width, r.height);
+          const c = document.createElement('span');
+          c.className = 'onda-circulo';
+          c.style.width = c.style.height = d + 'px';
+          c.style.left = e.clientX - r.left - d / 2 + 'px';
+          c.style.top = e.clientY - r.top - d / 2 + 'px';
+          el.appendChild(c);
+          setTimeout(() => c.remove(), 600);
+        });
+      });
+      // Aparición suave de las secciones
+      const obs = new IntersectionObserver((entradas) => {
+        entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.aparecer').forEach((el) => obs.observe(el));
+    </script>
   </body>
 </html>

@@ -2,7 +2,7 @@
 import E from './E.astro';
 const base = import.meta.env.BASE_URL;
 const enlaces = [
-  ['#inicio', 'Inicio'],
+  [base, '← Portafolio'],
   ['#cv', 'Mi CV'],
   ['#proyectos', 'Proyectos'],
   ['#emocional', 'Manejo emocional'],
@@ -14,7 +14,7 @@ const enlaces = [
 ---
 <nav class="sticky top-0 z-30 bg-marca-950/95 text-white backdrop-blur print:hidden" aria-label="Principal">
   <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-    <a href={base} class="font-extrabold tracking-wide">&lt;<E>TuNombre</E> /&gt;</a>
+    <a href={base} class="font-extrabold tracking-wide">valeria<span class="text-marca-200">.he</span></a>
     <button id="btnMenu" class="rounded-lg border border-white/40 px-3 py-1.5 lg:hidden" aria-expanded="false" aria-controls="menu">Menú ☰</button>
     <ul id="menu" class="absolute inset-x-0 top-full hidden flex-col gap-1 bg-marca-950 px-5 pb-4 lg:static lg:flex lg:flex-row lg:bg-transparent lg:p-0">
       {enlaces.map(([href, texto]) => (

@@ -1,449 +1,101 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Seccion from '../components/Seccion.astro';
-import E from '../components/E.astro';
-import { habitos, horasSueno, tareas, riesgos, habilidades, rutaFormacion, proyectos } from '../data/datos.js';
-
+import BarraLila from '../components/BarraLila.astro';
 const base = import.meta.env.BASE_URL;
 
-// ---- Cálculos de Salud y felicidad ----
-const suma = (a) => a.reduce((x, y) => x + y, 0);
-const total = suma(habitos.flatMap((h) => h.dias));
-const posibles = habitos.length * 14;
-const sem1 = suma(habitos.flatMap((h) => h.dias.slice(0, 7)));
-const sem2 = suma(habitos.flatMap((h) => h.dias.slice(7)));
-const noches7 = suma(habitos[0].dias.slice(7));
-const difSueno = (horasSueno.semana2 - horasSueno.semana1).toFixed(1);
-const kpis = [
-  { valor: `${Math.round((total / posibles) * 100)}%`, texto: 'Cumplimiento total' },
-  { valor: `${horasSueno.semana2} h`, texto: 'Sueño promedio sem. 2', extra: `${Number(difSueno) >= 0 ? '▲' : '▼'} ${difSueno} h vs sem. 1` },
-  { valor: `${sem1} → ${sem2}`, texto: 'Hábitos cumplidos (sem. 1 → 2)' },
-  { valor: `${noches7}/7`, texto: 'Noches de 7 h+ en sem. 2', extra: noches7 >= 5 ? 'Meta alcanzada ✓' : 'Meta: 5 de 7' },
+const actividades = [
+  {
+    href: `${base}identidad-profesional/`,
+    icono: '📄',
+    tipo: 'PDF · 3 páginas',
+    titulo: 'Identidad profesional, ética y participación universitaria',
+    texto: 'Actividad individual: análisis del contexto y propuesta de mejora para la comunidad universitaria.',
+    boton: 'Ver trabajo',
+  },
+  {
+    href: `${base}pitch/`,
+    icono: '🎬',
+    tipo: 'Video · 21 s',
+    titulo: 'PITCH',
+    texto: 'Presentación en video de mi propuesta «Bloom Café».',
+    boton: 'Ver video',
+  },
+  {
+    href: `${base}actividades/`,
+    icono: '🗂️',
+    tipo: 'Tutoría · 5.º semestre',
+    titulo: 'Más evidencias',
+    texto: 'CV, catálogo de proyectos, manejo emocional, salud, administración de proyectos, vocación científica y plan de carrera.',
+    boton: 'Explorar',
+  },
 ];
-
-const semanas = [1, 2, 3, 4, 5, 6, 7, 8];
-// Celdas del Gantt calculadas aquí (Astro no acepta < o <= dentro del HTML)
-const filasGantt = tareas.map((t) => ({
-  ...t,
-  celdas: semanas.map((s) => (s >= t.inicio && s <= t.fin ? (t.hito ? 'hito' : 'bloque') : 'vacia')),
-}));
-const brechas = habilidades.map((h) => ({ ...h, icono: h.actual < h.requerido ? '⚠️' : '✓' }));
-const colorNivel = { Alto: 'bg-red-100 text-red-800', Medio: 'bg-amber-100 text-amber-800', Bajo: 'bg-emerald-100 text-emerald-800' };
-const colorEstado = { 'Finalizado': 'bg-emerald-100 text-emerald-800', 'En desarrollo': 'bg-amber-100 text-amber-800', 'En prueba': 'bg-sky-100 text-sky-800', 'Idea': 'bg-marca-100 text-marca-800' };
-
-const tarjeta = 'rounded-2xl border border-marca-100 bg-white p-5 shadow-sm';
-const h3 = 'mt-8 mb-3 text-lg font-bold text-marca-800';
-const nota = 'mt-3 text-sm text-slate-500';
+const intereses = ['Desarrollo de software', 'Bases de datos', 'IoT'];
 ---
-<Layout titulo="Portafolio digital | [Tu nombre] · Ingeniería Informática">
-  <!-- Borra este aviso cuando hayas cambiado todo lo amarillo -->
-  <div class="border-b-2 border-amber-400 bg-amber-50 px-5 py-2 text-center text-sm print:hidden">
-    ✏️ Todo lo <mark class="editar">resaltado en amarillo</mark> es un ejemplo: cámbialo por tus datos reales antes de compartir. Después borra este aviso (src/pages/index.astro).
+<Layout titulo="Valeria Hernández Emiliano · Portafolio" descripcion="Portafolio de Valeria Hernández Emiliano, estudiante de Ingeniería Informática en el TESSFP.">
+  <div class="min-h-screen bg-lila-50 text-lila-900">
+    <BarraLila actual="inicio" />
+
+    <!-- ============ INICIO: foto e información ============ -->
+    <header id="inicio" class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-lila-200/70 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-pink-100/80 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:py-20">
+        <figure class="aparecer mx-auto w-full max-w-sm">
+          <div class="rotate-[-2deg] rounded-[2rem] bg-white p-3 shadow-xl shadow-lila-300/40 transition duration-500 hover:rotate-0">
+            <img src={`${base}img/valeria.jpg`} alt="Fotografía de Valeria Hernández Emiliano"
+                 class="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_35%]" width="960" height="1280" />
+          </div>
+        </figure>
+
+        <div class="aparecer">
+          <p class="mb-3 inline-block rounded-full bg-lila-200 px-4 py-1 text-xs font-medium uppercase tracking-[0.2em] text-lila-700">Portafolio digital</p>
+          <h1 class="text-4xl font-light leading-tight tracking-tight md:text-6xl">
+            Valeria <span class="font-semibold text-lila-600">Hernández Emiliano</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-lg font-light leading-relaxed text-lila-800">
+            Estudiante de quinto semestre de <b class="font-medium">Ingeniería Informática</b> en el
+            <b class="font-medium">Tecnológico de Estudios Superiores de San Felipe del Progreso</b>; enfocada en
+            desarrollo de software, bases de datos e IoT, aprendiendo a base de práctica, resolución de problemas y
+            trabajo en equipo.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {intereses.map((i) => (
+              <li class="rounded-full border border-lila-300 bg-white/70 px-4 py-1.5 text-sm text-lila-700">{i}</li>
+            ))}
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={`${base}identidad-profesional/`} class="onda inline-flex items-center gap-2 rounded-full bg-lila-600 px-6 py-3 font-medium text-white shadow-lg shadow-lila-400/40 transition duration-200 hover:-translate-y-0.5 hover:bg-lila-700 active:scale-95">📄 Ver PDF</a>
+            <a href={`${base}pitch/`} class="onda inline-flex items-center gap-2 rounded-full border border-lila-400 bg-white px-6 py-3 font-medium text-lila-700 transition duration-200 hover:-translate-y-0.5 hover:bg-lila-100 active:scale-95">🎬 Ver PITCH</a>
+            <a href="#actividades" class="onda inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium text-lila-700 transition duration-200 hover:bg-lila-100 active:scale-95">Todas mis actividades ↓</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ BOTONES A CADA ACTIVIDAD ============ -->
+    <section id="actividades" class="mx-auto max-w-6xl px-5 pb-20">
+      <h2 class="aparecer mb-2 text-3xl font-light tracking-tight">Mis <span class="font-semibold text-lila-600">actividades</span></h2>
+      <p class="aparecer mb-8 font-light text-lila-700">Elige una actividad para verla completa.</p>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {actividades.map((a) => (
+          <a href={a.href} class="aparecer onda group flex flex-col rounded-3xl border border-lila-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-lila-400 hover:shadow-xl hover:shadow-lila-300/40 focus-visible:outline-3 focus-visible:outline-lila-500 active:scale-[0.98]">
+            <span class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-lila-100 text-2xl transition duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-lila-200">{a.icono}</span>
+            <span class="text-xs font-medium uppercase tracking-[0.18em] text-lila-500">{a.tipo}</span>
+            <h3 class="mt-1 mb-2 text-xl font-semibold leading-snug">{a.titulo}</h3>
+            <p class="mb-6 font-light text-lila-700">{a.texto}</p>
+            <span class="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-lila-100 px-4 py-2 text-sm font-medium text-lila-700 transition duration-300 group-hover:bg-lila-600 group-hover:text-white">
+              {a.boton} <span class="transition duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <footer class="border-t border-lila-200 py-8 text-center text-sm font-light text-lila-600">
+      © 2026 Valeria Hernández Emiliano · Ingeniería Informática · TESSFP
+    </footer>
   </div>
-
-  <Nav />
-
-  <!-- ===================== PORTADA ===================== -->
-  <header id="inicio" class="relative overflow-hidden bg-gradient-to-br from-marca-950 via-marca-800 to-fuchsia-700 py-20 text-white">
-    <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl"></div>
-    <div class="relative mx-auto max-w-6xl px-5">
-      <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest">Portafolio de evidencias · Tutoría</span>
-      <h1 class="mt-4 text-4xl font-extrabold md:text-6xl">Hola, soy <E>[Tu nombre]</E></h1>
-      <p class="mt-4 max-w-2xl text-lg text-marca-100">
-        Estudiante de 5.º semestre de Ingeniería Informática en <E>[Nombre de tu institución]</E>. Me interesa
-        <E>el desarrollo web full stack y la ciberseguridad</E>. Aquí muestro quién soy, cómo aprendo, qué proyectos he
-        construido y hacia dónde quiero dirigir mi carrera.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-2 text-sm">
-        {['JavaScript', 'Python', 'SQL', 'Astro', 'Tailwind'].map((t) => (
-          <span class="rounded-full border border-white/30 bg-white/10 px-3 py-1">{t}</span>
-        ))}
-      </div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#cv" class="rounded-xl bg-white px-5 py-3 font-bold text-marca-900 hover:bg-marca-100">Ver mi CV</a>
-        <a href="#proyectos" class="rounded-xl border border-white/60 px-5 py-3 font-bold hover:bg-white/10">Ver mis proyectos</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ================= OBLIGATORIO · MI CV ================= -->
-    <Seccion id="cv" eje="profesional" titulo="Mi CV profesional"
-      subtitulo="Versión web de mi currículum. También puedes descargarlo en PDF."
-      pregunta="¿qué fortalezas puedo demostrar hoy y qué debo desarrollar antes de buscar prácticas?" fondo>
-      <E slot="fecha">3 de diciembre de 2026</E>
-      <span slot="contexto">Primer CV como estudiante, sin experiencia laboral, solo con logros verificables.</span>
-      <span slot="evidencia">CV web + <a class="font-semibold text-marca-700 underline" href={`${base}cv/`} target="_blank">versión PDF</a></span>
-
-      <article class="grid gap-8 rounded-2xl border border-marca-100 bg-white p-7 shadow-sm md:grid-cols-[260px_1fr]">
-        <aside class="border-marca-100 md:border-r md:pr-6">
-          <h3 class="text-2xl font-bold text-marca-950"><E>[Tu nombre completo]</E></h3>
-          <p class="text-slate-500">Estudiante de Ingeniería Informática</p>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Contacto profesional</h4>
-          <ul class="space-y-1 text-sm">
-            <li>✉️ <E>correo.profesional@ejemplo.com</E></li>
-            <li>🐙 <E>github.com/tuusuario</E></li>
-            <li>💼 <E>linkedin.com/in/tuusuario</E></li>
-            <li>📍 <E>Ciudad, Estado</E></li>
-          </ul>
-
-          <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-widest text-marca-700">Habilidades técnicas</h4>
-          <div class="flex flex-wrap gap-1.5">
-            {['HTML y CSS', 'JavaScript', 'Python', 'Java', 'SQL / MySQL', 'Git'].map((h) => (
-              <span class="rounded-full bg-marca-100 px-2.5 py-0.5 text-sm text-marca-800"><E>{h}</E></span>
-            ))}
-          </div>
-
-          <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-widest text-marca-700">Herramientas</h4>
-          <div class="flex flex-wrap gap-1.5">
-            {['VS Code', 'GitHub', 'Figma', 'Trello'].map((h) => (
-              <span class="rounded-full bg-marca-100 px-2.5 py-0.5 text-sm text-marca-800"><E>{h}</E></span>
-            ))}
-          </div>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Habilidades blandas</h4>
-          <ul class="list-disc pl-5 text-sm"><li>Trabajo en equipo</li><li>Comunicación</li><li>Resolución de problemas</li><li>Autoaprendizaje</li></ul>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Idiomas</h4>
-          <ul class="list-disc pl-5 text-sm"><li>Español: nativo</li><li>Inglés: <E>intermedio (B1)</E></li></ul>
-        </aside>
-
-        <div>
-          <h4 class="mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Perfil</h4>
-          <p><E>Estudiante de quinto semestre de Ingeniería Informática con interés en el desarrollo de aplicaciones web y la seguridad informática. He construido proyectos académicos con bases de datos relacionales e interfaces web, y disfruto convertir problemas reales en soluciones sencillas de usar. Busco prácticas profesionales donde pueda aportar, aprender buenas prácticas de la industria y crecer en un equipo de desarrollo.</E></p>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Formación</h4>
-          <p><b>Ingeniería Informática</b> — <E>[Institución]</E><br /><E>Agosto 2024 – presente</E> · 5.º semestre</p>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Proyectos académicos destacados</h4>
-          <ul class="list-disc space-y-1 pl-5">
-            <li><b><E>Sistema web de reservación de laboratorios</E></b> — <E>Programé el módulo de reservas y diseñé la base de datos en MySQL. Equipo de 4 personas.</E></li>
-            <li><b><E>App de control de inventario</E></b> — <E>Desarrollé el CRUD en Java y las pruebas.</E></li>
-            <li><b>Portafolio digital</b> — Diseño y desarrollo de este sitio con Astro y Tailwind CSS.</li>
-          </ul>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Cursos y certificaciones</h4>
-          <ul class="list-disc pl-5"><li><E>[Nombre del curso] — [Plataforma], [año]</E></li></ul>
-
-          <h4 class="mt-5 mb-1 text-xs font-bold uppercase tracking-widest text-marca-700">Experiencia académica y extracurricular</h4>
-          <ul class="list-disc pl-5"><li><E>[Ej. hackatón, concurso, servicio social, apoyo en laboratorio]</E></li></ul>
-
-          <p class={nota}>🔒 Por privacidad no publico CURP, domicilio, teléfono personal ni fecha de nacimiento.</p>
-          <a href={`${base}cv/`} target="_blank" class="mt-4 inline-block rounded-xl bg-marca-800 px-5 py-3 font-bold text-white hover:bg-marca-900">⬇️ Descargar CV en PDF</a>
-        </div>
-      </article>
-
-      <p slot="reflexion">Al hacer mi primer CV me di cuenta de que, aunque no tengo experiencia laboral, sí tengo evidencias reales de lo que sé hacer: proyectos con bases de datos, trabajo en equipo y la capacidad de aprender herramientas por mi cuenta. Escribir solo lo que puedo comprobar me obligó a revisar con honestidad mi nivel. Mis fortalezas actuales son la programación web básica, el manejo de SQL y la responsabilidad en las entregas. Lo que debo desarrollar antes de buscar prácticas es mi inglés técnico, el uso profesional de Git y GitHub y al menos un proyecto completo publicado en línea que cualquier reclutador pueda probar. También entendí que el CV no es un documento fijo: lo actualizaré cada semestre conforme termine proyectos y cursos.</p>
-    </Seccion>
-
-    <!-- ============ OBLIGATORIO · CATÁLOGO DE PROYECTOS ============ -->
-    <Seccion id="proyectos" eje="academico" titulo="Mis proyectos de software y prototipos"
-      subtitulo="Proyectos construidos durante la carrera. Edita la lista en src/data/datos.js." pregunta="">
-      <E slot="fecha">Agosto 2024 – diciembre 2026</E>
-      <span slot="contexto">Proyectos de distintas asignaturas de Ingeniería Informática.</span>
-      <span slot="evidencia">Fichas con capturas, rol, tecnologías y enlaces.</span>
-
-      <div class="grid gap-5 md:grid-cols-3">
-        {proyectos.map((p) => (
-          <article class={`${tarjeta} flex flex-col`}>
-            {p.imagen
-              ? <img src={`${base}img/${p.imagen}`} alt={`Captura de ${p.nombre}`} class="mb-3 aspect-video w-full rounded-xl object-cover" />
-              : <div class="mb-3 flex aspect-video items-center justify-center rounded-xl bg-[repeating-linear-gradient(45deg,#f3e8ff,#f3e8ff_10px,#ede0fb_10px,#ede0fb_20px)] p-3 text-center text-sm text-marca-700">📷 Pon una captura en public/img/ y escribe su nombre en datos.js</div>}
-            <span class={`mb-2 w-fit rounded-md px-2 py-0.5 text-xs font-bold ${colorEstado[p.estado] ?? 'bg-slate-100'}`}>{p.estado}</span>
-            <h3 class="mb-2 text-lg font-bold text-marca-950">{p.ejemplo ? <E>{p.nombre}</E> : p.nombre}</h3>
-            <dl class="space-y-1.5 text-sm">
-              {[['Contexto y fecha', p.contexto], ['Problema que resuelve', p.problema], ['Tecnologías', p.tecnologias], ['Mi rol', p.rol], ['Resultados y mejoras', p.resultados]].map(([t, d]) => (
-                <div><dt class="font-bold">{t}</dt><dd class="text-slate-600">{p.ejemplo ? <E>{d}</E> : d}</dd></div>
-              ))}
-            </dl>
-            <a href={p.enlace} class="mt-auto pt-3 font-semibold text-marca-700 hover:underline">Ver repositorio →</a>
-          </article>
-        ))}
-      </div>
-      <p class={nota}>🔒 No publico contraseñas, credenciales, datos de usuarios ni código sin autorización de mi equipo.</p>
-    </Seccion>
-
-    <!-- ================= ACTIVIDAD · MANEJO EMOCIONAL ================= -->
-    <Seccion id="emocional" eje="personal" titulo="Manejo emocional: bitácora de autorregulación"
-      subtitulo="Tres situaciones académicas que me generaron emociones intensas: detonante, respuesta y estrategia de regulación."
-      pregunta="¿qué haré diferente en una situación similar?" fondo>
-      <E slot="fecha">Noviembre 2026</E>
-      <span slot="contexto">Cierre del semestre: entregas finales, exámenes y presentaciones.</span>
-      <span slot="evidencia">Bitácora visual interactiva en esta página.</span>
-
-      <div class="grid gap-5 md:grid-cols-3">
-        {[
-          { t: 'Error antes de la entrega', det: 'Mi proyecto dejó de compilar dos horas antes de la fecha límite.', emo: 'Ansiedad y frustración', n: 9, resp: 'Cambié código al azar sin leer el error, y empeoró.', est: 'Estrategia aplicada ✓', estT: 'Pausa de 5 minutos + respiración en caja (4-4-4-4). Después dividí el problema: leer el error, revisar el último cambio en Git y probar por partes.' },
-          { t: 'Exposición final', det: 'Presentar el proyecto frente al grupo y la profesora.', emo: 'Nervios y miedo a equivocarme', n: 7, resp: 'Quería pedirle a otro compañero que presentara mi parte.', est: 'Estrategia propuesta', estT: 'Ensayar dos veces en voz alta, preparar notas breves y enfocarme en explicar el problema que resolvimos, no en «hacerlo perfecto».' },
-          { t: 'Calificación baja', det: 'Obtuve una calificación menor a la esperada en un parcial.', emo: 'Decepción y enojo conmigo', n: 6, resp: 'Pensé «no sirvo para esto» y dejé de estudiar dos días.', est: 'Estrategia propuesta', estT: 'Reencuadre: revisar el examen con la docente, identificar los temas fallados y repasar 30 minutos diarios.' },
-        ].map((s, i) => (
-          <article class="overflow-hidden rounded-2xl border border-marca-100 bg-white shadow-sm">
-            <header class="bg-violet-600 px-4 py-3 font-bold text-white">Situación {i + 1} · <E>{s.t}</E></header>
-            <div class="border-t border-dashed border-marca-100 px-4 py-3 text-sm"><b class="block text-[0.7rem] uppercase tracking-widest text-slate-500">Detonante</b><E>{s.det}</E></div>
-            <div class="border-t border-dashed border-marca-100 px-4 py-3 text-sm">
-              <b class="block text-[0.7rem] uppercase tracking-widest text-slate-500">Emoción e intensidad ({s.n}/10)</b><E>{s.emo}</E>
-              <div class="relative mt-2 h-2 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500" aria-label={`Intensidad ${s.n} de 10`}>
-                <i class="absolute -top-1 h-4 w-4 -translate-x-1/2 rounded-full border-[3px] border-marca-950 bg-white" style={`left:${s.n * 10}%`}></i>
-              </div>
-            </div>
-            <div class="border-t border-dashed border-marca-100 px-4 py-3 text-sm"><b class="block text-[0.7rem] uppercase tracking-widest text-slate-500">Mi respuesta inicial</b><E>{s.resp}</E></div>
-            <div class="border-t border-dashed border-marca-100 bg-marca-50 px-4 py-3 text-sm"><b class="block text-[0.7rem] uppercase tracking-widest text-marca-700">{s.est}</b>{s.estT}</div>
-          </article>
-        ))}
-      </div>
-
-      <h3 class={h3}>Antes y después (situación 1, donde apliqué la estrategia)</h3>
-      <div class="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
-        <div class={`${tarjeta} border-t-4 border-t-red-400`}><b>Antes</b><p class="mt-1">Reaccionaba con prisa, hacía cambios sin pensar, tardaba más y terminaba agotado.</p></div>
-        <div class="flex items-center justify-center text-3xl text-marca-600 max-md:rotate-90" aria-hidden="true">➜</div>
-        <div class={`${tarjeta} border-t-4 border-t-emerald-400`}><b>Después</b><p class="mt-1"><E>Con la pausa y los pasos encontré el error en 25 minutos (una dependencia mal importada) y entregué a tiempo.</E></p></div>
-      </div>
-      <p class={nota}>🔒 Las situaciones no incluyen nombres ni datos personales de otras personas.</p>
-
-      <p slot="reflexion">Esta actividad me ayudó a ver que mis emociones más intensas aparecen cuando siento que pierdo el control del tiempo: una entrega que falla a última hora o una presentación frente al grupo. Antes reaccionaba trabajando con prisa o evitando el problema, y eso me hacía cometer más errores. Al aplicar una pausa breve con respiración y dividir el problema en pasos pequeños, pude encontrar el error de mi proyecto con más claridad y entregar a tiempo. Aprendí que regular una emoción no significa ignorarla, sino reconocerla y decidir qué hacer con ella. En una situación similar, haré una pausa de cinco minutos antes de reaccionar, escribiré la lista de pasos a seguir y pediré apoyo a mi equipo desde el principio, no cuando ya sea demasiado tarde.</p>
-    </Seccion>
-
-    <!-- ================= ACTIVIDAD · SALUD Y FELICIDAD ================= -->
-    <Seccion id="salud" eje="personal" titulo="Salud y felicidad: plan de hábitos de dos semanas"
-      subtitulo="Plan para mejorar mi descanso, reducir pantallas antes de dormir y hacer pausas activas mientras programo."
-      pregunta="¿qué hábito puedo mantener en mi rutina universitaria?">
-      <E slot="fecha">16 al 29 de noviembre de 2026</E>
-      <span slot="contexto">Durante el semestre dormía poco por desvelos con tareas y uso del celular.</span>
-      <span slot="evidencia">Tablero de hábitos y resumen con datos agregados.</span>
-
-      <h3 class="mb-3 text-lg font-bold text-marca-800">Metas medibles</h3>
-      <div class="grid gap-4 md:grid-cols-3">
-        <div class={tarjeta}><b>😴 Descanso</b><p class="mt-1">Dormir <b>7 horas o más</b> al menos <b>5 de 7 noches</b> por semana.</p></div>
-        <div class={tarjeta}><b>📵 Descanso digital</b><p class="mt-1">Dejar pantallas <b>30 minutos antes de dormir</b>.</p></div>
-        <div class={tarjeta}><b>🧘 Pausas activas</b><p class="mt-1">Una pausa de 5 minutos por cada <b>50 minutos</b> de estudio.</p></div>
-      </div>
-
-      <h3 class={h3}>Tablero de seguimiento</h3>
-      <p class="mb-2 text-sm text-slate-500">✓ = cumplí · ✗ = no cumplí. <E>Datos de ejemplo: edítalos en src/data/datos.js</E></p>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[640px] overflow-hidden rounded-xl bg-white text-center text-sm">
-          <thead><tr class="bg-marca-100 text-marca-900"><th class="border border-marca-100 p-2 text-left">Hábito</th>{Array.from({ length: 14 }, (_, d) => <th class="border border-marca-100 p-2">D{d + 1}</th>)}</tr></thead>
-          <tbody>
-            {habitos.map((h) => (
-              <tr><th class="border border-marca-100 p-2 text-left font-semibold">{h.nombre}</th>
-                {h.dias.map((v) => v
-                  ? <td class="border border-marca-100 bg-emerald-100 p-2 font-bold text-emerald-800">✓</td>
-                  : <td class="border border-marca-100 bg-red-50 p-2 text-red-700">✗</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class={h3}>Resultados</h3>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {kpis.map((k) => (
-          <div class={`${tarjeta} text-center`}>
-            <div class="text-3xl font-extrabold text-marca-800">{k.valor}</div>
-            <div class="text-slate-600">{k.texto}</div>
-            {k.extra && <div class="text-sm font-bold text-fuchsia-700">{k.extra}</div>}
-          </div>
-        ))}
-      </div>
-
-      <h3 class={h3}>Semana 1 vs semana 2 (días cumplidos de 7)</h3>
-      <div class="space-y-3">
-        {habitos.map((h) => {
-          const a = suma(h.dias.slice(0, 7)), b = suma(h.dias.slice(7));
-          return (
-            <div class="grid grid-cols-[120px_1fr_50px] items-center gap-3 text-sm md:grid-cols-[200px_1fr_60px]">
-              <span>{h.nombre}</span>
-              <div class="space-y-1">
-                <div class="h-3 overflow-hidden rounded-full bg-marca-100"><div class="h-full rounded-full bg-violet-300" style={`width:${(a / 7) * 100}%`}></div></div>
-                <div class="h-3 overflow-hidden rounded-full bg-marca-100"><div class="h-full rounded-full bg-marca-700" style={`width:${(b / 7) * 100}%`}></div></div>
-              </div>
-              <span class="font-semibold">{a} → {b}</span>
-            </div>
-          );
-        })}
-      </div>
-      <div class="mt-2 flex gap-4 text-xs text-slate-500"><span><i class="mr-1 inline-block h-2.5 w-3.5 rounded bg-violet-300"></i>Semana 1</span><span><i class="mr-1 inline-block h-2.5 w-3.5 rounded bg-marca-700"></i>Semana 2</span></div>
-
-      <h3 class={h3}>Análisis de cambios y limitaciones</h3>
-      <div class="grid gap-4 md:grid-cols-2">
-        <div class={tarjeta}><b>Lo que cambió</b><p class="mt-1"><E>En la segunda semana dormí más porque dejé el celular cargando fuera de la cama. Me sentí con más energía en las clases de la mañana.</E></p></div>
-        <div class={tarjeta}><b>Limitaciones</b><p class="mt-1"><E>Los días de entrega rompieron la rutina. El registro fue un autorreporte y puede tener errores. Dos semanas es poco para crear un hábito estable.</E></p></div>
-      </div>
-      <p class={nota}>🔒 Solo publico datos agregados; no comparto información íntima ni de salud detallada.</p>
-
-      <p slot="reflexion">Antes de este plan creía que dormir poco era normal en Ingeniería Informática y que desvelarme era sinónimo de esforzarme. Al registrar mis hábitos durante dos semanas descubrí que los días que dormía más de siete horas resolvía los ejercicios de programación con menos errores y me concentraba mejor. El hábito que más me costó fue dejar las pantallas antes de dormir, porque el celular es mi forma de relajarme. El que sí puedo mantener es el de las pausas activas: programar en bloques de 50 minutos con descansos breves me ayudó a no cansarme la vista y a encontrar soluciones al regresar. Mi compromiso es conservar esas pausas y dejar el celular fuera de la cama al menos entre semana, aunque en temporada de entregas tenga que ajustar el horario.</p>
-    </Seccion>
-
-    <!-- ============== ACTIVIDAD · ADMINISTRACIÓN POR PROYECTOS ============== -->
-    <Seccion id="gestion" eje="academico" titulo="Administración por proyectos: plan del proyecto"
-      subtitulo="Planificación del «Sistema web de reservación de laboratorios» con alcance, responsables, hitos, dependencias y riesgos."
-      pregunta="¿qué ajustaría si ocurre un imprevisto?" fondo>
-      <E slot="fecha">Septiembre – noviembre 2026</E>
-      <E slot="contexto">Proyecto final de Ingeniería de Software, equipo de 4 integrantes.</E>
-      <span slot="evidencia">Cronograma Gantt y matriz de riesgos publicados.</span>
-
-      <h3 class="mb-3 text-lg font-bold text-marca-800">Alcance y entregables</h3>
-      <div class="grid gap-4 md:grid-cols-2">
-        <div class={tarjeta}><b>✅ Dentro del alcance</b><ul class="mt-1 list-disc pl-5"><li>Registro e inicio de sesión de alumnos</li><li>Consulta de disponibilidad de equipos</li><li>Reservar y cancelar un equipo</li><li>Panel del encargado de laboratorio</li></ul></div>
-        <div class={tarjeta}><b>📦 Entregables</b><ul class="mt-1 list-disc pl-5"><li>Documento de requisitos</li><li>Diagrama de base de datos</li><li>Sistema funcionando en servidor de pruebas</li><li>Manual de usuario y presentación final</li></ul></div>
-      </div>
-
-      <h3 class={h3}>Cronograma (diagrama de Gantt, 8 semanas)</h3>
-      <div class="overflow-x-auto">
-        <div class="grid min-w-[720px] grid-cols-[200px_repeat(8,minmax(0,1fr))] overflow-hidden rounded-xl border border-marca-100 bg-white text-sm" role="table" aria-label="Diagrama de Gantt">
-          <div class="bg-marca-100 p-2 font-bold text-marca-900">Tarea / responsable</div>
-          {semanas.map((s) => <div class="bg-marca-100 p-2 text-center font-bold text-marca-900">S{s}</div>)}
-          {filasGantt.map((t) => (
-            <Fragment>
-              <div class="border-t border-marca-50 p-2 font-semibold">{t.nombre}<small class="block font-normal text-slate-500">{t.resp}</small></div>
-              {t.celdas.map((c) => (
-                c === 'hito'
-                  ? <div class="flex items-center justify-center border-t border-marca-50 text-xl text-fuchsia-600" title="Hito">◆</div>
-                  : c === 'bloque'
-                    ? <div class="border-t border-marca-50 p-1"><div class="h-full min-h-8 rounded-md bg-gradient-to-r from-marca-600 to-fuchsia-600"></div></div>
-                    : <div class="border-t border-marca-50"></div>
-              ))}
-            </Fragment>
-          ))}
-        </div>
-      </div>
-
-      <h3 class={h3}>Responsables</h3>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class={tarjeta}><b>Coordinación</b><br /><E>Yo</E> — seguimiento semanal</div>
-        <div class={tarjeta}><b>Backend y BD</b><br /><E>Integrante A</E></div>
-        <div class={tarjeta}><b>Frontend</b><br /><E>Integrante B</E></div>
-        <div class={tarjeta}><b>Pruebas y documentación</b><br /><E>Integrante C</E></div>
-      </div>
-
-      <h3 class={h3}>Matriz de riesgos y medidas de atención</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[640px] bg-white text-left text-sm">
-          <thead><tr class="bg-marca-100 text-marca-900">{['Riesgo', 'Probabilidad', 'Impacto', 'Nivel', 'Medida de atención'].map((c) => <th class="border border-marca-100 p-2.5">{c}</th>)}</tr></thead>
-          <tbody>
-            {riesgos.map((r) => (
-              <tr class="align-top">
-                <td class="border border-marca-100 p-2.5">{r.riesgo}</td>
-                <td class="border border-marca-100 p-2.5">{r.prob}</td>
-                <td class="border border-marca-100 p-2.5">{r.impacto}</td>
-                <td class="border border-marca-100 p-2.5"><span class={`rounded-md px-2 py-0.5 font-bold ${colorNivel[r.nivel]}`}>{r.nivel}</span></td>
-                <td class="border border-marca-100 p-2.5">{r.medida}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p slot="reflexion">Planificar el proyecto antes de programar cambió la forma en que trabajamos como equipo. En proyectos anteriores empezábamos a escribir código de inmediato y al final todo se juntaba en la última semana. Con el diagrama de Gantt vi claramente qué tareas dependían de otras: por ejemplo, el frontend no podía avanzar sin la base de datos. La matriz de riesgos me pareció lo más útil, porque nos obligó a pensar en problemas antes de que pasaran. Si ocurre un imprevisto, como que un integrante se enferme, primero revisaría qué tareas son críticas para el entregable mínimo, redistribuiría el trabajo según las habilidades de cada quien y usaría la semana de margen. Si aun así no alcanzara el tiempo, negociaría con la docente reducir el alcance antes que entregar algo incompleto.</p>
-    </Seccion>
-
-    <!-- ================= ACTIVIDAD · VOCACIÓN CIENTÍFICA ================= -->
-    <Seccion id="ciencia" eje="academico" titulo="Vocación científica: miniinvestigación"
-      subtitulo="Póster académico sobre una pregunta de investigación en el área de software e inteligencia artificial."
-      pregunta="¿cómo distinguir una afirmación de una evidencia científica?">
-      <E slot="fecha">Noviembre 2026</E>
-      <span slot="contexto">Uso cada vez más común de asistentes de IA para programar entre estudiantes.</span>
-      <span slot="evidencia">Póster de miniinvestigación con dos fuentes académicas.</span>
-
-      <article class="rounded-3xl border-2 border-marca-600 bg-white p-6 shadow-sm md:p-8">
-        <p class="mb-6 rounded-2xl bg-gradient-to-r from-marca-100 to-fuchsia-100 p-5 text-xl font-bold text-marca-950">❓ ¿Los asistentes de programación con IA aumentan la productividad de los estudiantes de Ingeniería Informática sin disminuir la seguridad del código que escriben?</p>
-
-        <div class="grid gap-8 md:grid-cols-2">
-          <div>
-            <h3 class="mb-2 text-lg font-bold text-marca-800">Justificación</h3>
-            <p>Muchos compañeros usamos herramientas como GitHub Copilot o ChatGPT para hacer tareas de programación. Es importante saber si realmente nos ayudan a aprender y trabajar mejor, o si nos dan una falsa seguridad que después puede causar fallas graves en sistemas reales.</p>
-
-            <h3 class="mt-6 mb-2 text-lg font-bold text-marca-800">Fuentes académicas</h3>
-            <p class="mb-3 border-l-4 border-fuchsia-500 pl-3 text-sm"><b>1.</b> Peng, S., Kalliamvakou, E., Cihon, P. y Demirer, M. (2023). <i>The Impact of AI on Developer Productivity: Evidence from GitHub Copilot</i>. arXiv:2302.06590. <a class="text-marca-700 underline" href="https://arxiv.org/abs/2302.06590" target="_blank" rel="noopener">arxiv.org/abs/2302.06590</a></p>
-            <p class="border-l-4 border-fuchsia-500 pl-3 text-sm"><b>2.</b> Perry, N., Srivastava, M., Kumar, D. y Boneh, D. (2023). <i>Do Users Write More Insecure Code with AI Assistants?</i> ACM CCS 2023. arXiv:2211.03622. <a class="text-marca-700 underline" href="https://arxiv.org/abs/2211.03622" target="_blank" rel="noopener">arxiv.org/abs/2211.03622</a></p>
-          </div>
-          <div>
-            <h3 class="mb-2 text-lg font-bold text-marca-800">Síntesis propia</h3>
-            <p class="mb-3"><b>Fuente 1:</b> en un experimento controlado, programadores debían crear un servidor HTTP en JavaScript; quienes usaron Copilot terminaron aproximadamente 56 % más rápido. Los autores sugieren que estas herramientas pueden apoyar a quienes empiezan en el desarrollo de software.</p>
-            <p class="mb-3"><b>Fuente 2:</b> en un estudio con usuarios en Stanford, quienes tenían un asistente de IA escribieron código menos seguro y además confiaban más en que era seguro. Quienes desconfiaban de la IA y reformulaban sus instrucciones produjeron menos vulnerabilidades.</p>
-            <p><b>Conclusión preliminar:</b> la IA parece aumentar la velocidad, pero no garantiza la calidad ni la seguridad. Ambas fuentes miden cosas distintas, por eso vale la pena estudiarlas juntas en estudiantes.</p>
-          </div>
-        </div>
-
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
-          <div class="rounded-2xl bg-marca-50 p-5"><b>🔬 Método propuesto</b><p class="mt-1 text-sm">Experimento con dos grupos de estudiantes de 5.º semestre (con y sin IA). Misma tarea: un formulario de inicio de sesión con validación. Medir tiempo, pruebas superadas, vulnerabilidades con una herramienta de análisis estático y una encuesta de confianza.</p></div>
-          <div class="rounded-2xl bg-marca-50 p-5"><b>⚠️ Limitaciones</b><p class="mt-1 text-sm">Muestra pequeña y de una sola institución; distinto nivel entre estudiantes; las herramientas de IA cambian rápido y los resultados podrían no repetirse con otras versiones.</p></div>
-          <div class="rounded-2xl bg-marca-50 p-5"><b>➡️ Siguiente paso</b><p class="mt-1 text-sm">Presentar la propuesta a un docente, pedir consentimiento informado a los participantes y hacer una prueba piloto con 10 compañeros.</p></div>
-        </div>
-      </article>
-
-      <p slot="reflexion">Antes de esta actividad escuchaba frases como «la IA te hace programar el doble de rápido» y las aceptaba sin cuestionarlas. Al leer dos artículos académicos aprendí que una evidencia científica explica cómo se obtuvo: quiénes participaron, qué tarea hicieron, qué se midió y cuáles son sus límites. Una afirmación, en cambio, solo da la conclusión. También descubrí que dos estudios pueden parecer contradictorios cuando en realidad miden cosas diferentes: uno mide velocidad y otro seguridad. Esto me hizo reflexionar sobre mi propio uso de la IA: me ayuda a avanzar, pero debo revisar y entender cada línea que entrego. Me gustó formular una pregunta propia y diseñar un método, porque sentí que podría investigar problemas reales de mi carrera y no solo consumir información.</p>
-    </Seccion>
-
-    <!-- ================= ACTIVIDAD · PLAN DE CARRERA ================= -->
-    <Seccion id="carrera" eje="profesional" titulo="Plan de carrera: ruta y brechas de habilidades"
-      subtitulo="Comparación de dos perfiles de Ingeniería Informática, mis habilidades actuales y un plan de formación de seis meses."
-      pregunta="¿qué competencia necesito priorizar y por qué?" fondo>
-      <E slot="fecha">Diciembre 2026</E>
-      <span slot="contexto">Preparación para buscar prácticas profesionales en los próximos semestres.</span>
-      <span slot="evidencia">Ruta de carrera con mapa de brechas de habilidades.</span>
-
-      <div class="grid gap-5 md:grid-cols-2">
-        <article class={tarjeta}>
-          <h3 class="text-lg font-bold text-marca-800">👩‍💻 Perfil 1: Desarrollador(a) Full Stack Jr.</h3>
-          <p class="mb-2">Construye aplicaciones web completas: interfaz, servidor y base de datos.</p>
-          <b>Competencias que piden las vacantes</b>
-          <ul class="mt-1 list-disc pl-5"><li>JavaScript, un framework de interfaz (React o similar) y Node.js</li><li>Bases de datos SQL y diseño de APIs REST</li><li>Git/GitHub y metodologías ágiles (Scrum)</li><li>Inglés técnico, comunicación y trabajo en equipo</li></ul>
-        </article>
-        <article class={tarjeta}>
-          <h3 class="text-lg font-bold text-marca-800">🛡️ Perfil 2: Analista de Ciberseguridad Jr.</h3>
-          <p class="mb-2">Monitorea sistemas, detecta incidentes y ayuda a corregir vulnerabilidades.</p>
-          <b>Competencias que piden las vacantes</b>
-          <ul class="mt-1 list-disc pl-5"><li>Redes (TCP/IP), Linux y sistemas operativos</li><li>Vulnerabilidades web (OWASP Top 10)</li><li>Python para automatizar tareas y analizar registros</li><li>Inglés técnico, análisis y resolución de problemas</li></ul>
-        </article>
-      </div>
-
-      <h3 class={h3}>Mapa de brechas: mi nivel actual vs. nivel requerido (1–5)</h3>
-      <div class="mb-3 flex flex-wrap gap-4 text-xs text-slate-500">
-        <span><i class="mr-1 inline-block h-2.5 w-3.5 rounded bg-marca-600"></i>Mi nivel actual</span>
-        <span><i class="mr-1 inline-block h-3 w-1 bg-fuchsia-600"></i>Nivel que piden para prácticas</span>
-        <E>Autoevalúate y edita los números en src/data/datos.js</E>
-      </div>
-      <div class="space-y-3">
-        {brechas.map((h) => (
-          <div class="grid grid-cols-[120px_1fr_56px] items-center gap-3 text-sm md:grid-cols-[200px_1fr_70px]">
-            <span>{h.nombre}</span>
-            <div class="relative h-4 rounded-full bg-marca-100" role="img" aria-label={`${h.nombre}: nivel ${h.actual} de 5, se requiere ${h.requerido}`}>
-              <div class="h-full rounded-full bg-gradient-to-r from-marca-500 to-marca-700" style={`width:${(h.actual / 5) * 100}%`}></div>
-              <div class="absolute -top-1 -bottom-1 w-1 rounded bg-fuchsia-600" style={`left:calc(${(h.requerido / 5) * 100}% - 2px)`}></div>
-            </div>
-            <span class="font-semibold">{h.actual}/{h.requerido} {h.icono}</span>
-          </div>
-        ))}
-      </div>
-
-      <h3 class={h3}>Plan de formación de seis meses</h3>
-      <ol class="border-l-4 border-marca-600">
-        {rutaFormacion.map((r) => (
-          <li class="relative pb-5 pl-6">
-            <span class="absolute -left-[11px] top-1 h-4 w-4 rounded-full border-4 border-marca-600 bg-white"></span>
-            <b class="text-marca-700">{r.mes}</b><br />{r.texto}
-          </li>
-        ))}
-      </ol>
-
-      <h3 class={h3}>Fuentes de consulta</h3>
-      <ul class="list-disc space-y-1 pl-5 text-sm">
-        <li>Milenio. <i>Empresas buscan perfiles tecnológicos más especializados y con habilidades clave.</i> <a class="text-marca-700 underline" href="https://amp.milenio.com/negocios/mercado-tecnologico-mexico-eleva-exigencias-perfiles-mas-integrales" target="_blank" rel="noopener">Ver nota</a></li>
-        <li>Expansión (2024). <i>La habilidad técnica que más piden las ofertas de trabajo.</i> <a class="text-marca-700 underline" href="https://expansion.mx/carrera/2024/11/19/excel-ya-no-es-habilidad-mas-pedida-ofertas-trabajo" target="_blank" rel="noopener">Ver nota</a></li>
-        <li>CIO. <i>Las 10 habilidades de TI más demandadas para 2026.</i> <a class="text-marca-700 underline" href="https://www.cio.com/article/4098468/las-10-habilidades-de-ti-mas-demandadas-para-2026.html" target="_blank" rel="noopener">Ver artículo</a></li>
-        <li>roadmap.sh — rutas <a class="text-marca-700 underline" href="https://roadmap.sh/full-stack" target="_blank" rel="noopener">Full Stack</a> y <a class="text-marca-700 underline" href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener">Cyber Security</a>.</li>
-        <li><E>Agrega 2 vacantes reales que hayas revisado (OCC, LinkedIn, Indeed) con su enlace.</E></li>
-      </ul>
-
-      <p slot="reflexion">Investigar dos perfiles me ayudó a aterrizar lo que antes era solo un interés general. Me di cuenta de que el desarrollo full stack y la ciberseguridad no son caminos opuestos: ambos piden programación, bases de datos, inglés y capacidad para resolver problemas. Al comparar mi nivel con lo que solicitan las vacantes, la brecha más grande está en el inglés técnico y en Git, que casi todas las ofertas piden y que yo uso poco. Por eso decidí priorizar el inglés: sin él me cuesta leer documentación, seguir cursos actualizados y aspirar a empresas internacionales. También entendí que no necesito saberlo todo para pedir prácticas, pero sí demostrar con proyectos publicados que puedo aprender. Mi plan de seis meses es realista porque cada mes tiene una meta pequeña y un producto concreto.</p>
-    </Seccion>
-  </main>
-
-  <footer class="bg-marca-950 py-8 text-center text-sm text-marca-200">
-    <p>© 2026 <E>[Tu nombre]</E> · Portafolio de evidencias de Tutoría · Ingeniería Informática, 5.º semestre</p>
-    <p class="mt-1">Hecho con Astro y Tailwind CSS · <a href="#inicio" class="text-white underline">Volver arriba ↑</a></p>
-  </footer>
 </Layout>
