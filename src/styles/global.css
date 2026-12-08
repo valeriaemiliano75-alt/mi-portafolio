@@ -30,10 +30,6 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
-/* Texto de ejemplo que debes reemplazar con tus datos reales */
-.editar { background: #fde68a; color: inherit; padding: 0 .2rem; border-radius: .2rem; }
-
-@media print { .editar { background: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Botones interactivos: efecto de onda al hacer clic */
