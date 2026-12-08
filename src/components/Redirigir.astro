@@ -1,0 +1,16 @@
+---
+// Página antigua que ya no existe: redirige al inicio del portafolio
+const inicio = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${inicio}`} />
+    <link rel="canonical" href={inicio} />
+    <title>Redirigiendo…</title>
+  </head>
+  <body style="font-family:sans-serif;background:#fbf8ff;color:#52407f;text-align:center;padding:4rem">
+    <p>Esta página ya no existe. <a href={inicio}>Ir al inicio</a></p>
+  </body>
+</html>

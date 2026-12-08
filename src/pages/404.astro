@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BarraLila from '../components/BarraLila.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout titulo="Página no encontrada · Valeria Hernández Emiliano">
+  <div class="min-h-screen bg-lila-50 text-lila-900">
+    <BarraLila />
+    <main class="mx-auto flex max-w-xl flex-col items-center px-5 py-24 text-center">
+      <p class="text-7xl font-light text-lila-400">404</p>
+      <h1 class="mt-4 text-2xl font-semibold">Esta página no existe</h1>
+      <p class="mt-2 font-light text-lila-700">Puede que el enlace sea antiguo. Elige a dónde quieres ir:</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={base} class="onda rounded-full bg-lila-600 px-6 py-3 font-medium text-white shadow-lg shadow-lila-400/40 transition hover:-translate-y-0.5 hover:bg-lila-700 active:scale-95">Ir al inicio</a>
+        <a href={`${base}identidad-profesional/`} class="onda rounded-full border border-lila-400 bg-white px-6 py-3 font-medium text-lila-700 transition hover:-translate-y-0.5 hover:bg-lila-100 active:scale-95">📄 Ver PDF</a>
+        <a href={`${base}pitch/`} class="onda rounded-full border border-lila-400 bg-white px-6 py-3 font-medium text-lila-700 transition hover:-translate-y-0.5 hover:bg-lila-100 active:scale-95">🎬 Ver PITCH</a>
+      </div>
+    </main>
+  </div>
+</Layout>
